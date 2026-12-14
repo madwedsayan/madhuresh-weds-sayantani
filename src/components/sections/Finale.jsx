@@ -80,7 +80,7 @@ function Tile({ value, label }) {
 }
 
 export default function Finale() {
-  const { finale, couple, audio } = config
+  const { finale, couple } = config
   const c = useCountdown(finale.targetISO)
   return (
     <footer className="relative overflow-hidden text-white" style={{ background: 'linear-gradient(180deg, var(--finale-1) 0%, var(--finale-2) 70%, #3a2a6a 100%)' }}>
@@ -110,12 +110,11 @@ export default function Finale() {
         <p className="mt-6 font-display text-2xl tracking-[0.15em] md:text-3xl">
           {couple.groom.name.toUpperCase()} <span className="text-[var(--sindoor)]">✦</span> {couple.bride.name.toUpperCase()}
         </p>
-        <p className="mt-2 font-sans text-sm tracking-[0.3em] text-white/70">{couple.hashtag}</p>
         <p className="mt-6 font-serif text-lg italic text-white/80">{finale.closing}</p>
       </div>
 
       <SkylineScroller />
-      {audio.credit && <p className="pointer-events-none absolute inset-x-0 bottom-2 z-10 px-16 text-center font-sans text-[9px] leading-tight text-white/40">{audio.credit}</p>}
+      <p className="absolute inset-x-0 bottom-2 z-10 px-16 text-center font-sans text-[11px] tracking-wide text-white/60">Made with ❤️ by Saumy Sharma</p>
     </footer>
   )
 }

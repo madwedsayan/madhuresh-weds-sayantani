@@ -12,7 +12,8 @@
  */
 
 // One place for map links — reuse below.
-export const GOOGLE_MAPS_URL = 'https://maps.google.com/?q=[MAIN+WEDDING+VENUE+NAME,+CITY]'
+const VENUE = 'Satyajit Ray Park, Patuli, Kolkata'
+export const GOOGLE_MAPS_URL = 'https://www.google.com/maps/place/satyajit+ray+park+patuli/data=!4m2!3m1!1s0x3a027179da20f4bd:0xfd11f15dd5c00e33'
 
 export const WHATSAPP_NUMBER = '919999999999' // [WHATSAPP NUMBER] country code + number, digits only
 export const WHATSAPP_RSVP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -24,7 +25,7 @@ export const WHATSAPP_RSVP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encod
 export const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzcsDhvTFMj_O0AE9A1Bk_HZ6GvKlhW1g4svvuuzdBnj_A_vb5S44qsMvAqfbX8yq0h/exec'
 
 // Countdown target = the muhurat / lagna time.
-export const TARGET_WEDDING_ISO_DATE = '2027-02-14T19:30:00+05:30' // [TARGET_WEDDING_ISO_DATE]
+export const TARGET_WEDDING_ISO_DATE = '2027-01-24T11:00:00+05:30' // wedding ceremony
 
 const inviteConfig = {
   couple: {
@@ -34,9 +35,7 @@ const inviteConfig = {
       city: 'Lucknow',
       state: 'Uttar Pradesh',
       stateShort: 'UP',
-      father: "[GROOM'S FATHER NAME]",
-      mother: "[GROOM'S MOTHER NAME]",
-      about: '[A LINE ABOUT MADHURESH — e.g. a Lucknowi at heart who believes every evening deserves kebabs and a kite in the sky.]',
+      parentsLine: 'Cherished son of Ramesh, Kiran & Brijendra and Maya',
       image: null, // '/images/groom.jpg'
     },
     bride: {
@@ -45,12 +44,9 @@ const inviteConfig = {
       city: 'Kolkata',
       state: 'West Bengal',
       stateShort: 'WB',
-      father: "[BRIDE'S FATHER NAME]",
-      mother: "[BRIDE'S MOTHER NAME]",
-      about: '[A LINE ABOUT SAYANTANI — e.g. a Kolkata girl who hums Rabindrasangeet and never says no to phuchka.]',
+      parentsLine: 'Beloved daughter of Subhankar and Chandrani',
       image: null, // '/images/bride.jpg'
     },
-    hashtag: '#MaddyWedsSanny',
     monogram: 'M ✦ S',
   },
 
@@ -63,17 +59,13 @@ const inviteConfig = {
 
   // Front-page summary
   wedding: {
-    dateDisplay: '[WEDDING DATE]', // e.g. 'Sunday, 14 February 2027'
-    venueDisplay: '[MAIN WEDDING VENUE NAME, CITY]',
+    dateDisplay: 'Sunday, 24 January 2027',
+    venueDisplay: 'Satyajit Ray Park, Patuli, Kolkata',
     mapsUrl: GOOGLE_MAPS_URL, // [GOOGLE MAPS LINK PLACEHOLDER]
   },
 
   welcome: {
-    heading: 'Two cities, one celebration',
-    message:
-      'From the arches of Lucknow to the banks of the Hooghly — with the blessings of our elders, we invite you to share in the joy of our wedding. Your presence will make our celebrations complete.',
-    coupleImage: null, // '/images/couple.jpg'  [PLACEHOLDER: AI-GENERATED COUPLE PORTRAIT]
-    coupleImageLabel: '[PLACEHOLDER: AI-GENERATED COUPLE PORTRAIT]',
+    coupleImage: '/images/couple.jpg',
   },
 
   /**
@@ -84,129 +76,66 @@ const inviteConfig = {
    */
   events: [
     {
-      id: 'aiburobhat',
-      title: 'Aiburobhat',
-      native: 'আইবুড়োভাত',
-      subtitle: "Bride's side · Kolkata",
-      blurb: 'The bride’s last feast as an unmarried girl — rice, fish and payesh served with love.',
-      dateDisplay: '[DATE & TIME]',
-      startISO: '2027-02-11T13:00:00+05:30',
-      endISO: '2027-02-11T16:00:00+05:30',
-      venue: '[VENUE NAME & ADDRESS]',
-      mapsUrl: GOOGLE_MAPS_URL,
-      image: null,
-      imageLabel: '[PLACEHOLDER: AI-GENERATED EVENT IMAGE]',
-      art: 'aiburobhat',
-      tone: 'emerald',
-    },
-    {
-      id: 'mehendi',
-      title: 'Mehendi',
-      native: 'मेहंदी · মেহেন্দি',
-      subtitle: 'Henna, music & laughter',
-      blurb: 'Intricate henna, dholak beats and the search for the groom’s name hidden in the bride’s palm.',
-      dateDisplay: '[DATE & TIME]',
-      startISO: '2027-02-12T16:00:00+05:30',
-      endISO: '2027-02-12T20:00:00+05:30',
-      venue: '[VENUE NAME & ADDRESS]',
-      mapsUrl: GOOGLE_MAPS_URL,
-      image: null,
-      imageLabel: '[PLACEHOLDER: AI-GENERATED EVENT IMAGE]',
-      art: 'mehendi',
-      tone: 'emerald',
-    },
-    {
       id: 'haldi',
       title: 'Haldi · Gaye Holud',
       native: 'हल्दी · গায়ে হলুদ',
-      subtitle: 'Turmeric blessings',
-      blurb: 'Turmeric touches the groom first, and the blessed paste travels to the bride — a golden glow for both.',
-      dateDisplay: '[DATE & TIME]',
-      startISO: '2027-02-13T10:00:00+05:30',
-      endISO: '2027-02-13T13:00:00+05:30',
-      venue: '[VENUE NAME & ADDRESS]',
+      dateDisplay: '10:00 AM · Saturday, 23 January 2027',
+      startISO: '2027-01-23T10:00:00+05:30',
+      endISO: '2027-01-23T13:00:00+05:30',
+      venue: VENUE,
       mapsUrl: GOOGLE_MAPS_URL,
       image: null,
-      imageLabel: '[PLACEHOLDER: AI-GENERATED EVENT IMAGE]',
       art: 'haldi',
       tone: 'crimson',
     },
     {
-      id: 'sangeet',
-      title: 'Sangeet',
-      native: 'संगीत · সংগীত',
-      subtitle: 'An evening of song & dance',
-      blurb: 'Banna-banni folk songs meet Bengali melodies — come ready to dance.',
-      dateDisplay: '[DATE & TIME]',
-      startISO: '2027-02-13T19:00:00+05:30',
-      endISO: '2027-02-13T23:30:00+05:30',
-      venue: '[VENUE NAME & ADDRESS]',
-      mapsUrl: GOOGLE_MAPS_URL,
-      image: null,
-      imageLabel: '[PLACEHOLDER: AI-GENERATED EVENT IMAGE]',
-      art: 'sangeet',
-      tone: 'emerald',
-    },
-    {
       id: 'baraat',
       title: 'Baraat',
-      native: 'बारात · বরযাত্রী',
-      subtitle: 'The groom’s grand procession',
-      blurb: 'Dhol, shehnai and the groom on his ghodi — join the baraat as it dances its way to the bride.',
-      dateDisplay: '[DATE & TIME]',
-      startISO: '2027-02-14T18:00:00+05:30',
-      endISO: '2027-02-14T19:30:00+05:30',
-      venue: '[VENUE NAME & ADDRESS]',
+      native: 'बारात',
+      dateDisplay: '10:00 AM · Sunday, 24 January 2027',
+      startISO: '2027-01-24T10:00:00+05:30',
+      endISO: '2027-01-24T11:00:00+05:30',
+      venue: VENUE,
       mapsUrl: GOOGLE_MAPS_URL,
       image: null,
-      imageLabel: '[PLACEHOLDER: AI-GENERATED EVENT IMAGE]',
       art: 'baraat',
       tone: 'crimson',
     },
     {
       id: 'wedding',
-      title: 'Shubh Vivah · Shubho Bibaho',
+      title: 'Wedding Ceremony',
       native: 'शुभ विवाह · শুভ বিবাহ',
-      subtitle: 'The Wedding · Lagna [TIME] onwards',
-      blurb: 'Jaimala & Mala Badal, Shubho Drishti, the sacred pheras and Sindoor Daan.',
-      dateDisplay: '[DATE & TIME]',
-      startISO: TARGET_WEDDING_ISO_DATE,
-      endISO: '2027-02-15T01:00:00+05:30',
-      venue: '[VENUE NAME & ADDRESS]',
+      dateDisplay: '11:00 AM · Sunday, 24 January 2027',
+      startISO: '2027-01-24T11:00:00+05:30',
+      endISO: '2027-01-24T15:00:00+05:30',
+      venue: VENUE,
       mapsUrl: GOOGLE_MAPS_URL,
       image: null,
-      imageLabel: '[PLACEHOLDER: AI-GENERATED EVENT IMAGE]',
       art: 'wedding',
       tone: 'crimson',
-      featured: true,
     },
     {
       id: 'reception',
-      title: 'Reception · Bou Bhaat',
-      native: 'स्वागत समारोह · বৌভাত',
-      subtitle: 'Welcoming the bride home',
-      blurb: 'The new bride serves her first meal to her new family, followed by an evening of celebration.',
-      dateDisplay: '[DATE & TIME]',
-      startISO: '2027-02-16T19:30:00+05:30',
-      endISO: '2027-02-16T23:30:00+05:30',
-      venue: '[VENUE NAME & ADDRESS]',
+      title: 'Wedding Reception',
+      native: 'रिसेप्शन · বউভাত',
+      dateDisplay: '7:00 PM onwards · Sunday, 24 January 2027',
+      startISO: '2027-01-24T19:00:00+05:30',
+      endISO: '2027-01-24T23:30:00+05:30',
+      venue: VENUE,
       mapsUrl: GOOGLE_MAPS_URL,
       image: null,
-      imageLabel: '[PLACEHOLDER: AI-GENERATED EVENT IMAGE]',
       art: 'reception',
       tone: 'emerald',
     },
   ],
 
   thingsToKnow: [
-    { icon: 'hashtag', title: 'Wedding Hashtag', text: 'Share your moments with #MaddyWedsSanny' },
-    { icon: 'weather', title: 'Weather', text: '[EXPECTED WEATHER NOTE — e.g. Pleasant February evenings, 14–24°C. Carry a light shawl.]' },
-    { icon: 'parking', title: 'Parking & Hospitality', text: '[PARKING / ACCOMMODATION NOTE — e.g. Valet at the venue; rooms reserved at the hotel for outstation guests.]' },
+    { icon: 'weather', title: 'Weather', text: 'Late January in Kolkata is pleasant and dry — around 24–27°C by day, cooling to 13–15°C in the evening. Carry a light shawl or jacket for the night.' },
+    { icon: 'parking', title: 'Parking', text: 'Parking space is available right in front of the venue.' },
   ],
 
   rsvp: {
     heading: 'Please RSVP',
-    note: '[RSVP BY DATE — e.g. Kindly respond by 15 January 2027]',
     whatsappLink: WHATSAPP_RSVP_LINK, // [WHATSAPP_RSVP_LINK]
     sheetUrl: GOOGLE_SHEET_WEBAPP_URL,
   },
@@ -218,10 +147,7 @@ const inviteConfig = {
   },
 
   audio: {
-    // Drop your own track at /public/audio/wedding.mp3 (it replaces the bundled one).
     src: '/audio/wedding.mp3',
-    // Required attribution for the bundled CC BY-SA track — change/clear it if you replace the mp3.
-    credit: 'Music: “Sitar and tabla rendition – Freedom Jam 2015”, Ashok Ayengar, CC BY-SA 4.0 via Wikimedia Commons',
     playMusicOnOpen: true, // music fades in when the guest taps to unveil (no sound effects)
   },
 

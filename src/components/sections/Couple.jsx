@@ -23,10 +23,6 @@ function PersonCard({ person, role, emblem, delay }) {
       </div>
       {person.image && <img src={person.image} alt={person.name} className="relative mx-auto mb-3 h-28 w-28 rounded-full object-cover" loading="lazy" />}
       <h3 className="relative font-script text-5xl leading-tight">{person.name}</h3>
-      <p className="relative mt-1 font-sans text-[11px] uppercase tracking-[0.3em] opacity-70">
-        {person.city}, {person.state}
-      </p>
-      <p className="relative mt-4 font-serif text-lg italic leading-snug opacity-90">{person.about}</p>
     </motion.div>
   )
 }
@@ -68,19 +64,14 @@ export default function Couple() {
               transition={{ duration: 1.1, ease: [0.2, 0.7, 0.2, 1] }}
               className="relative"
             >
-              <ArchFrame image={welcome.coupleImage} label={welcome.coupleImageLabel} w={300} h={400} lobes={11}>
+              <ArchFrame image={welcome.coupleImage} label={`${groom.name} & ${bride.name}`} w={300} h={400} lobes={11}>
                 <CoupleArt />
               </ArchFrame>
-              {!welcome.coupleImage && (
-                <p className="mt-3 text-center font-sans text-[10px] uppercase tracking-[0.2em] opacity-60">{welcome.coupleImageLabel}</p>
-              )}
             </motion.div>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }} className="text-center md:text-left">
-            <h3 className="font-serif text-3xl italic md:text-4xl">{welcome.heading}</h3>
-            <p className="mt-4 font-serif text-xl leading-relaxed opacity-90">{welcome.message}</p>
-            <p className="mt-6 font-display text-sm tracking-[0.3em]">
+            <p className="font-display text-sm tracking-[0.3em]">
               {groom.name.toUpperCase()} <span style={{ color: 'var(--sindoor)' }}>✦</span> {bride.name.toUpperCase()}
             </p>
           </motion.div>

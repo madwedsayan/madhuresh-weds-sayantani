@@ -101,13 +101,13 @@ export default function Opener({ onOpen, onReveal, onExitComplete }) {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3" style={{ background: 'radial-gradient(ellipse at 50% 120%, var(--sky-glow) 0%, transparent 65%)', opacity: 0.55 }} />
 
           <motion.div
-            className="absolute inset-0 grid place-items-center"
+            className="absolute inset-x-0 top-0 bottom-[150px] grid place-items-center"
             animate={stage === 'entering' ? { scale: 1.6, opacity: 0 } : { scale: 1, opacity: 1 }}
             transition={{ duration: 2.4, ease: [0.45, 0, 0.25, 1] }}
             style={{ perspective: 1000, willChange: 'transform, opacity' }}
           >
             {/* The arched card behind the leaves */}
-            <motion.div className="relative w-[min(82vw,420px,50svh)]" style={{ rotateX: rotX, rotateY: rotY, transformStyle: 'preserve-3d' }}>
+            <motion.div className="relative w-[min(82vw,420px,44svh)]" style={{ rotateX: rotX, rotateY: rotY, transformStyle: 'preserve-3d' }}>
               <svg viewBox="0 0 300 420" className="block h-auto w-full drop-shadow-[0_20px_40px_rgba(0,0,0,.45)]">
                 <defs>
                   <linearGradient id="op-gold" x1="0" y1="0" x2="1" y2="1">
@@ -133,7 +133,6 @@ export default function Opener({ onOpen, onReveal, onExitComplete }) {
                 <h1 className="gold-text mt-2 font-display text-[clamp(1.5rem,7vw,2.3rem)] leading-tight tracking-[0.12em]">{groom.name.toUpperCase()}</h1>
                 <p className="my-1 font-script text-2xl text-[var(--gold-light)]">weds</p>
                 <h1 className="gold-text font-display text-[clamp(1.5rem,7vw,2.3rem)] leading-tight tracking-[0.12em]">{bride.name.toUpperCase()}</h1>
-                <p className="mt-3 font-sans text-[11px] uppercase tracking-[0.3em] text-[var(--gold-light)]/80">Lucknow × Kolkata</p>
                 <Butterfly className="mt-3 h-7 w-10" color="var(--gold-light)" />
               </div>
             </motion.div>
@@ -142,11 +141,11 @@ export default function Opener({ onOpen, onReveal, onExitComplete }) {
             {[-1, 1].map((side) => (
               <motion.div
                 key={side}
-                className="absolute top-1/2 w-[min(58vw,330px,40svh)]"
+                className="absolute top-1/2 w-[min(58vw,330px,35svh)]"
                 style={{
-                  right: side === -1 ? 'calc(50% - min(12vw, 66px, 8svh))' : undefined,
-                  left: side === 1 ? 'calc(50% - min(12vw, 66px, 8svh))' : undefined,
-                  marginTop: 'max(-34vw, -192px, -27svh)',
+                  right: side === -1 ? 'calc(50% - min(12vw, 66px, 7svh))' : undefined,
+                  left: side === 1 ? 'calc(50% - min(12vw, 66px, 7svh))' : undefined,
+                  marginTop: 'max(-34vw, -192px, -24svh)',
                   transformOrigin: side === -1 ? '0% 60%' : '100% 60%',
                   zIndex: side === -1 ? 2 : 1,
                   willChange: 'transform, opacity',
@@ -171,7 +170,10 @@ export default function Opener({ onOpen, onReveal, onExitComplete }) {
                 }
               >
                 <motion.div style={parted ? undefined : { rotateY: rotY, rotateX: rotX }}>
-                  <PaanLeaf id={`paan${side}`} flip={side === 1} className="h-auto w-full" />
+                  {/* leaves hang upside down: tips up, lobes over the names */}
+                  <div style={{ transform: 'rotate(180deg)' }}>
+                    <PaanLeaf id={`paan${side}`} flip={side === 1} className="h-auto w-full" />
+                  </div>
                 </motion.div>
               </motion.div>
             ))}

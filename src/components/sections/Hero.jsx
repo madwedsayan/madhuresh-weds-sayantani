@@ -33,7 +33,6 @@ function Crest() {
         {bride.name.toUpperCase()}
       </h1>
       <p className="mt-4 font-sans text-xs uppercase tracking-[0.35em] text-white/85">{config.wedding.dateDisplay}</p>
-      <p className="gold-text mt-3 font-serif text-[clamp(1.15rem,4.6vw,1.6rem)] italic tracking-[0.06em] drop-shadow">{config.couple.hashtag}</p>
     </div>
   )
 }
@@ -112,7 +111,6 @@ export default function Hero() {
         <motion.div className="absolute inset-x-0 top-[12svh] z-20 px-6 text-center text-white" style={{ opacity: capOpacity, y: capY }}>
           <p className="font-sans text-[11px] uppercase tracking-[0.45em] opacity-90">Together with their families</p>
           <p className="mt-3 font-serif text-[clamp(1.6rem,6vw,2.8rem)] italic leading-tight drop-shadow-lg">invite you to a celebration of love</p>
-          <p className="mt-2 font-sans text-xs tracking-[0.3em] opacity-80">FROM THE ARCHES OF LUCKNOW TO THE BANKS OF THE HOOGHLY</p>
         </motion.div>
 
         {/* Lakshmi footprints scroll cue — walking inward */}

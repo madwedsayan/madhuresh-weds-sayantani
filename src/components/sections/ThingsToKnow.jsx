@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
-import { IconHashtag, IconParking, IconWeather } from '../motifs/Icons'
+import { IconParking, IconWeather } from '../motifs/Icons'
 import { ChikanSpray, Toran } from '../motifs/Motifs'
 import config from '../../config/inviteConfig'
 
-const icons = { hashtag: IconHashtag, weather: IconWeather, parking: IconParking }
+const icons = { weather: IconWeather, parking: IconParking }
 
 export default function ThingsToKnow() {
   return (
@@ -16,9 +16,9 @@ export default function ThingsToKnow() {
         <h2 className="font-display text-4xl tracking-[0.12em] md:text-6xl">THINGS TO KNOW</h2>
         <p className="mt-2 font-serif text-lg italic opacity-80">A few little details for our dear guests</p>
 
-        <div className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
+        <div className="mx-auto mt-14 grid max-w-3xl gap-12 md:grid-cols-2 md:gap-8">
           {config.thingsToKnow.map((item, i) => {
-            const Icon = icons[item.icon] || IconHashtag
+            const Icon = icons[item.icon]
             return (
               <motion.div
                 key={item.title}

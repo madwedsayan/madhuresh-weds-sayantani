@@ -6,7 +6,7 @@ export function googleCalendarUrl(ev, coupleLine) {
     action: 'TEMPLATE',
     text: `${ev.title} · ${coupleLine}`,
     dates: `${toUTC(ev.startISO)}/${toUTC(ev.endISO || ev.startISO)}`,
-    details: `${ev.blurb || ''}\n\nRoute: ${ev.mapsUrl}`,
+    details: `Route: ${ev.mapsUrl}`,
     location: ev.venue,
   })
   return `https://calendar.google.com/calendar/render?${p.toString()}`
@@ -24,7 +24,7 @@ export function downloadIcs(ev, coupleLine) {
     `DTSTART:${toUTC(ev.startISO)}`,
     `DTEND:${toUTC(ev.endISO || ev.startISO)}`,
     `SUMMARY:${esc(`${ev.title} · ${coupleLine}`)}`,
-    `DESCRIPTION:${esc(`${ev.blurb || ''}\nRoute: ${ev.mapsUrl}`)}`,
+    `DESCRIPTION:${esc(`Route: ${ev.mapsUrl}`)}`,
     `LOCATION:${esc(ev.venue)}`,
     'END:VEVENT',
     'END:VCALENDAR',

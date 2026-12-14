@@ -71,7 +71,6 @@ function RsvpModal({ onClose }) {
           <form onSubmit={submit} className="space-y-4">
             <div className="text-center">
               <h3 className="font-display text-2xl tracking-[0.12em]">QUICK RSVP</h3>
-              <p className="font-serif italic opacity-80">{config.rsvp.note}</p>
             </div>
             <input required className={field} placeholder="Your name" value={form.name} onChange={set('name')} autoComplete="name" />
             <input className={field} placeholder="Phone (optional)" value={form.phone} onChange={set('phone')} inputMode="tel" autoComplete="tel" />
@@ -146,7 +145,6 @@ export default function Rsvp() {
           <br />
           RSVP
         </h2>
-        <p className="mx-auto mt-4 max-w-sm font-serif text-lg italic opacity-85">{config.rsvp.note}</p>
 
         {/* concentric animated tap button */}
         <a href={config.rsvp.whatsappLink} target="_blank" rel="noreferrer" className="group relative mx-auto mt-12 grid h-36 w-36 place-items-center" aria-label="RSVP on WhatsApp">

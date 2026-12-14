@@ -75,7 +75,7 @@ function EventCard({ ev, index }) {
         onPointerMove={onMove}
         onPointerLeave={reset}
         style={{ rotateX: rx, rotateY: ry, transformStyle: 'preserve-3d', background: bg }}
-        className={`relative overflow-hidden rounded-t-[160px] rounded-b-[28px] p-[3px] text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,.5)] ${ev.featured ? 'ring-2 ring-[var(--gold-light)]' : ''}`}
+        className={`relative overflow-hidden rounded-t-[160px] rounded-b-[28px] p-[3px] text-white shadow-[0_30px_60px_-20px_rgba(0,0,0,.5)]`}
       >
         {/* gold border */}
         <div className="pointer-events-none absolute inset-[6px] rounded-t-[154px] rounded-b-[24px] border border-[var(--gold)]/70" />
@@ -84,23 +84,15 @@ function EventCard({ ev, index }) {
         {crimson && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-3 bg-[#fdf6e8]" style={{ boxShadow: 'inset 0 -5px 0 #b3121f' }} />}
 
         <div className="relative px-5 pb-7 pt-6 md:px-7" style={{ transform: 'translateZ(30px)' }}>
-          {ev.featured && (
-            <div className="absolute right-5 top-10 z-10 rotate-12 rounded-full bg-[var(--gold-light)] px-3 py-1 font-sans text-[10px] font-bold uppercase tracking-widest text-[var(--maroon)] shadow">
-              The Big Day
-            </div>
-          )}
           <div className="mx-auto w-[78%]">
-            <ArchFrame image={ev.image} label={ev.imageLabel} w={300} h={400} lobes={9}>
+            <ArchFrame image={ev.image} label={ev.title} w={300} h={400} lobes={9}>
               <EventArt kind={ev.art} />
             </ArchFrame>
           </div>
-          {!ev.image && <p className="mt-2 text-center font-sans text-[9px] uppercase tracking-[0.2em] opacity-50">{ev.imageLabel}</p>}
 
           <div className="mt-4 text-center">
             <p className="font-hindi text-sm text-[var(--gold-light)]">{ev.native}</p>
             <h3 className="mt-1 font-display text-2xl leading-tight tracking-[0.08em] md:text-[1.7rem]">{ev.title.toUpperCase()}</h3>
-            <p className="mt-1 font-serif text-lg italic opacity-90">{ev.subtitle}</p>
-            <p className="mx-auto mt-3 max-w-xs font-sans text-[13px] leading-relaxed opacity-80">{ev.blurb}</p>
           </div>
 
           <div className="mt-5 space-y-2 rounded-2xl bg-black/20 px-4 py-3 font-sans text-[13px]">
@@ -145,7 +137,7 @@ export default function Events() {
             उत्सव · <span className="font-bangla">উৎসব</span>
           </p>
           <h2 className="mt-2 font-display text-4xl tracking-[0.1em] md:text-6xl">The Celebrations</h2>
-          <p className="mx-auto mt-3 max-w-md font-serif text-xl italic opacity-85">Seven moments, two traditions — one beautiful beginning.</p>
+          <p className="mx-auto mt-3 max-w-md font-serif text-xl italic opacity-85">Four moments — one beautiful beginning.</p>
           <div className="mt-6 opacity-70">
             <AlponaDivider />
           </div>

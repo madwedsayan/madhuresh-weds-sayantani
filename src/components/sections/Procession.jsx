@@ -251,7 +251,6 @@ export default function Procession() {
     <section ref={ref} className="relative h-[240vh]" aria-label="See the route">
       <div className="texture sticky top-0 h-[100svh] overflow-hidden" style={{ background: 'linear-gradient(180deg, var(--route-top) 0%, var(--route-top) 50%, var(--route-bottom) 50%, var(--route-bottom) 100%)' }}>
         <motion.div className="relative z-10 px-6 pt-[10svh] text-center" style={{ scale: titleScale, color: 'var(--family-fg)' }}>
-          <p className="font-sans text-xs uppercase tracking-[0.45em] opacity-80">Lucknow ✦ Kolkata</p>
           <h2 className="mt-2 font-display text-[clamp(2.2rem,9vw,4.5rem)] leading-none tracking-[0.06em]">SEE THE ROUTE</h2>
           <p className="mx-auto mt-3 max-w-md font-serif text-lg italic opacity-90">The baraat rides from the city of Nawabs, a yellow taxi races from the City of Joy — and they meet at:</p>
           <p className="mt-2 font-sans text-sm font-semibold">{config.wedding.venueDisplay}</p>

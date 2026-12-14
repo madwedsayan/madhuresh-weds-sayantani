@@ -1,12 +1,5 @@
 const base = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round' }
 
-export const IconHashtag = (p) => (
-  <svg viewBox="0 0 48 48" {...base} {...p}>
-    <rect x="6" y="6" width="36" height="36" rx="11" />
-    <circle cx="24" cy="24" r="8" />
-    <circle cx="34.5" cy="13.5" r="1.4" fill="currentColor" />
-  </svg>
-)
 export const IconWeather = (p) => (
   <svg viewBox="0 0 48 48" {...base} {...p}>
     <circle cx="18" cy="18" r="7" />

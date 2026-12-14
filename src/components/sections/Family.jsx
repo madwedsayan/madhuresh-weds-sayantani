@@ -75,12 +75,7 @@ export default function Family() {
 
         <motion.div variants={fade} custom={5} className="mt-8">
           <h2 className="font-display text-4xl tracking-[0.08em] md:text-5xl">{groom.name}</h2>
-          <p className="mt-2 font-sans text-sm">
-            Son of <strong className="font-semibold">{groom.father}</strong> &amp; <strong className="font-semibold">{groom.mother}</strong>
-          </p>
-          <p className="font-sans text-xs uppercase tracking-[0.25em] opacity-75">
-            ({groom.city}, {groom.stateShort})
-          </p>
+          <p className="mt-2 font-serif text-lg italic">{groom.parentsLine}</p>
         </motion.div>
 
         <motion.p variants={fade} custom={6} className="my-4 font-script text-5xl" style={{ color: 'var(--sindoor)' }}>
@@ -89,12 +84,7 @@ export default function Family() {
 
         <motion.div variants={fade} custom={7}>
           <h2 className="font-display text-4xl tracking-[0.08em] md:text-5xl">{bride.name}</h2>
-          <p className="mt-2 font-sans text-sm">
-            Daughter of <strong className="font-semibold">{bride.father}</strong> &amp; <strong className="font-semibold">{bride.mother}</strong>
-          </p>
-          <p className="font-sans text-xs uppercase tracking-[0.25em] opacity-75">
-            ({bride.city}, {bride.stateShort})
-          </p>
+          <p className="mt-2 font-serif text-lg italic">{bride.parentsLine}</p>
         </motion.div>
 
         <motion.div variants={fade} custom={8} className="mt-10 w-full rounded-[28px] border px-5 py-6 backdrop-blur-sm" style={{ borderColor: 'var(--gold)', background: 'color-mix(in srgb, var(--paper) 45%, transparent)' }}>
