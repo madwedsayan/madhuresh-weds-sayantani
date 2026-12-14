@@ -55,8 +55,8 @@ export default function Couple() {
           <h2 className="mt-2 font-display text-4xl tracking-[0.1em] md:text-6xl">Bride &amp; Groom</h2>
         </div>
 
-        <div className="mt-12 grid items-center gap-12 md:grid-cols-2">
-          <motion.div className="tilt-scene mx-auto w-[min(78vw,380px)]" style={{ y: archY }}>
+        <div className="mt-12 flex flex-col items-center gap-8">
+          <motion.div className="tilt-scene mx-auto w-[min(94vw,580px)]" style={{ y: archY }}>
             <motion.div
               initial={{ opacity: 0, scale: 0.9, rotateY: -20 }}
               whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
@@ -64,13 +64,13 @@ export default function Couple() {
               transition={{ duration: 1.1, ease: [0.2, 0.7, 0.2, 1] }}
               className="relative"
             >
-              <ArchFrame image={welcome.coupleImage} label={`${groom.name} & ${bride.name}`} w={300} h={400} lobes={11}>
+              <ArchFrame image={welcome.coupleImage} label={`${groom.name} & ${bride.name}`} w={460} h={320} lobes={13}>
                 <CoupleArt />
               </ArchFrame>
             </motion.div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }} className="text-center md:text-left">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }} className="text-center">
             <p className="font-display text-sm tracking-[0.3em]">
               {groom.name.toUpperCase()} <span style={{ color: 'var(--sindoor)' }}>✦</span> {bride.name.toUpperCase()}
             </p>
